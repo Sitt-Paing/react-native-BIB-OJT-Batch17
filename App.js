@@ -1,49 +1,49 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TouchableHighlight,} from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableHighlight, } from 'react-native';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <View style={{ flex: 0.5, width: '100%', }}>
-        <Image source={require('./assets/image1.jpg')} style={{ width: '100%', height: '100%' }} />;
+      <View style={styles.imageContainer}>
+        <Image source={require('./assets/image1.jpg')} style={styles.img} />
       </View>
-      <View style={{ flex: 0.5, backgroundColor: '#fff', width: '100%', padding: 20, }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between',}}>
+      <View style={styles.textContainer}>
+        <View style={styles.firstRow}>
           <View>
-            <Text style={{ fontSize: 20, fontWeight: '700', }}>Camp Big Sky Adventure</Text>
-            <Text style={{ opacity: 0.6, marginTop: 5, }}>Yellowstone National Park, Wyoming</Text>
+            <Text style={styles.firstRowText1}>Camp Big Sky Adventure</Text>
+            <Text style={styles.firstRowText2}>Yellowstone National Park, Wyoming</Text>
           </View>
-          <View style={{ backgroundColor: '#A8FBD3', width: 50, height: 60, borderRadius: 10, alignItems: 'center', justifyContent: 'center', }}>
-            <Text style={{ fontSize: 18, fontWeight: '700', color: 'green' }}>28</Text>
-            <Text style={{ opacity: 0.6 }}>June</Text>
+          <View style={styles.dateContainer}>
+            <Text style={styles.dateText1}>28</Text>
+            <Text style={styles.dateText2}>June</Text>
           </View>
         </View>
-        <View style={{marginTop: 10,}}>
-          <Text style={{ fontSize: 15, fontWeight: '700', }}>Description</Text>
-          <Text style={{marginTop: 5,}}>Explore Yellowstone and Beyond! Get your feet wet and your hands dirty, while you explore and read more...</Text>
+        <View style={styles.secondRow}>
+          <Text style={styles.secondRowText1}>Description</Text>
+          <Text style={styles.secondRowText2}>Explore Yellowstone and Beyond! Get your feet wet and your hands dirty, while you explore and read more...</Text>
         </View>
         <View>
-          <Text style={{ fontSize: 16, fontWeight: '700', marginTop: 10,marginBottom: 15 }}>Camp Details</Text>
-          <View style={{ paddingLeft: 7, flexDirection: 'row', width: '100%', flexWrap: 'wrap',rowGap: 20}}>
-            <View style={{width: '50%',}}>
-              <Text style={{fontSize: 14,opacity: 0.8,}}>Period</Text>
-              <Text style={{fontWeight: '700',}}>3 Months</Text>
+          <Text style={styles.details}>Camp Details</Text>
+          <View style={styles.detailsContainer}>
+            <View style={styles.detailsItemContainer}>
+              <Text style={styles.detailsItemText1}>Period</Text>
+              <Text style={styles.detailsItemText2}>3 Months</Text>
             </View>
-            <View style={{width: '50%'}}>
-              <Text style={{fontSize: 14,opacity: 0.8,}}>Age Group</Text>
-              <Text style={{fontWeight: '700',}}>9-12 years old</Text>
+            <View style={styles.detailsItemContainer}>
+              <Text style={styles.detailsItemText1}>Age Group</Text>
+              <Text style={styles.detailsItemText2}>9-12 years old</Text>
             </View>
-            <View style={{width: '50%'}}>
-              <Text style={{fontSize: 14,opacity: 0.8,}}>Inside/Outside</Text>
-              <Text style={{fontWeight: '700',}}>Outside</Text>
+            <View style={styles.detailsItemContainer}>
+              <Text style={styles.detailsItemText1}>Inside/Outside</Text>
+              <Text style={styles.detailsItemText2}>Outside</Text>
             </View>
-            <View style={{width: '50%'}}>
-              <Text style={{fontSize: 14,opacity: 0.8,}}>Lunch Provided</Text>
-              <Text style={{fontWeight: '700',}}>Yes</Text>
+            <View style={styles.detailsItemContainer}>
+              <Text style={styles.detailsItemText1}>Lunch Provided</Text>
+              <Text style={styles.detailsItemText2}>Yes</Text>
             </View>
           </View>
-          <TouchableHighlight style={{backgroundColor: 'green',alignItems: 'center',justifyContent: 'center',marginTop: 20,width: '100%',height: 50,borderRadius: 10}}>
-            <Text style={{fontWeight: '700',color: '#fff'}}>Reservation</Text>
+          <TouchableHighlight style={styles.btn}>
+            <Text style={styles.btnText}>Reservation</Text>
           </TouchableHighlight>
         </View>
       </View>
@@ -58,5 +58,112 @@ const styles = StyleSheet.create({
     backgroundColor: '#A8FBD3',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  imageContainer: {
+    flex: 0.5,
+    width: '100%',
+  },
+
+  img: {
+    width: '100%',
+    height: '100%',
+  },
+
+  textContainer: {
+    flex: 0.5,
+    backgroundColor: '#fff',
+    width: '100%',
+    padding: 20,
+  },
+
+  firstRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  firstRowText1: {
+    fontSize: 20,
+    fontWeight: '700',
+  },
+
+  firstRowText2: {
+    opacity: 0.6,
+    marginTop: 5, 
+  },
+
+  dateContainer: {
+    backgroundColor: '#A8FBD3',
+    width: 50,
+    paddingVertical: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  dateText1: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: 'green',
+  },
+
+  dateText2: {
+    opacity: 0.6,
+  },
+
+  secondRow: {
+    marginTop: 10, 
+  },
+
+  secondRowText1: {
+    fontSize: 15,
+    fontWeight: '700', 
+  },
+
+  secondRowText2: {
+    marginTop: 5,
+  },
+
+  details: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginTop: 10,
+    marginBottom: 15,
+  },
+
+  detailsContainer: {
+    paddingLeft: 7,
+    flexDirection: 'row',
+    width: '100%',
+    flexWrap: 'wrap',
+    rowGap: 20,
+  },
+
+  detailsItemContainer: {
+     width: '50%', 
+  },
+
+  detailsItemText1: {
+    fontSize: 14,
+    opacity: 0.8, 
+  },
+
+  detailsItemText2: {
+    fontWeight: '700',
+  },
+
+  btn: {
+    backgroundColor: 'green',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    width: '100%',
+    paddingVertical: 10,
+    borderRadius: 10,
+  },
+
+  btnText: {
+    fontWeight: '700',
+    color: '#fff',
   },
 });
