@@ -1,169 +1,182 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image, TouchableHighlight, } from 'react-native';
+import { useState} from 'react';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput, Image,Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import commonButton from './src/component/Button';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <View style={styles.imageContainer}>
-        <Image source={require('./assets/image1.jpg')} style={styles.img} />
-      </View>
-      <View style={styles.textContainer}>
-        <View style={styles.firstRow}>
-          <View>
-            <Text style={styles.firstRowText1}>Camp Big Sky Adventure</Text>
-            <Text style={styles.firstRowText2}>Yellowstone National Park, Wyoming</Text>
-          </View>
-          <View style={styles.dateContainer}>
-            <Text style={styles.dateText1}>28</Text>
-            <Text style={styles.dateText2}>June</Text>
-          </View>
-        </View>
-        <View style={styles.secondRow}>
-          <Text style={styles.secondRowText1}>Description</Text>
-          <Text style={styles.secondRowText2}>Explore Yellowstone and Beyond! Get your feet wet and your hands dirty, while you explore and read more...</Text>
-        </View>
-        <View>
-          <Text style={styles.details}>Camp Details</Text>
-          <View style={styles.detailsContainer}>
-            <View style={styles.detailsItemContainer}>
-              <Text style={styles.detailsItemText1}>Period</Text>
-              <Text style={styles.detailsItemText2}>3 Months</Text>
-            </View>
-            <View style={styles.detailsItemContainer}>
-              <Text style={styles.detailsItemText1}>Age Group</Text>
-              <Text style={styles.detailsItemText2}>9-12 years old</Text>
-            </View>
-            <View style={styles.detailsItemContainer}>
-              <Text style={styles.detailsItemText1}>Inside/Outside</Text>
-              <Text style={styles.detailsItemText2}>Outside</Text>
-            </View>
-            <View style={styles.detailsItemContainer}>
-              <Text style={styles.detailsItemText1}>Lunch Provided</Text>
-              <Text style={styles.detailsItemText2}>Yes</Text>
-            </View>
-          </View>
-          <TouchableHighlight style={styles.btn}>
-            <Text style={styles.btnText}>Reservation</Text>
-          </TouchableHighlight>
-        </View>
-      </View>
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
-    </View>
+  const emailHandler = (text) => {
+    console.log('Email:', text);
+    setEmail(text);
+  };
+
+  const passwordHandler = (text) => {
+    console.log('Password:', text);
+    setPassword(text);
+  };
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.pageContainer}>
+          <Text style={styles.loginTitle}>Login</Text>
+          <Text style={styles.loginText}>
+            By signing in you are agreeing our <Text style={styles.loginColorText}>Terms and privacy policy</Text>
+          </Text>
+          <View style={styles.btnContainer}>
+            <TouchableOpacity style={styles.loginBtn}>
+              <Text style={styles.loginBtnText}>Login</Text>
+            </TouchableOpacity>
+            <TouchableOpacity>
+              <Text style={styles.registerBtnText}>Register</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+        <View style={styles.inputContainer}>
+          <TextInput placeholder="Email Address" value={email} style={styles.emailInput} onChangeText={emailHandler}/>
+          <TextInput placeholder="Password" value={password} style={styles.passwordInput} onChangeText={passwordHandler} />
+          <TouchableOpacity  style={styles.forgotPasswordTextContainer} onPress={() => Alert.alert('Title:','Forgot Password')}>
+            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.Btn} onPress={() => Alert.alert('Title:','Welcome! You\'re logged in.')}>
+            <Text style={styles.BtnText} >Login</Text>
+          </TouchableOpacity>
+          <Text style={styles.connectText}>or connect with</Text>
+          <View style={styles.imgContainer}>
+            <TouchableOpacity><Image source={require('./assets/Image1.png')} /></TouchableOpacity>
+            <TouchableOpacity><Image source={require('./assets/Image2.png')} /></TouchableOpacity>
+            <TouchableOpacity><Image source={require('./assets/Image3.png')} /></TouchableOpacity>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#A8FBD3',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  imageContainer: {
-    flex: 0.5,
-    width: '100%',
-  },
-
-  img: {
-    width: '100%',
-    height: '100%',
-  },
-
-  textContainer: {
-    flex: 0.5,
     backgroundColor: '#fff',
-    width: '100%',
-    padding: 20,
   },
 
-  firstRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-
-  firstRowText1: {
-    fontSize: 20,
-    fontWeight: '700',
-  },
-
-  firstRowText2: {
-    opacity: 0.6,
-    marginTop: 5, 
-  },
-
-  dateContainer: {
-    backgroundColor: '#A8FBD3',
-    width: 50,
-    paddingVertical: 20,
-    borderRadius: 10,
+  pageContainer: {
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 10,
   },
 
-  dateText1: {
-    fontSize: 18,
+  loginTitle: {
+    fontSize: 40,
     fontWeight: '700',
-    color: 'green',
+    marginTop: 60,
+    marginBottom: 50,
   },
 
-  dateText2: {
-    opacity: 0.6,
-  },
-
-  secondRow: {
-    marginTop: 10, 
-  },
-
-  secondRowText1: {
-    fontSize: 15,
-    fontWeight: '700', 
-  },
-
-  secondRowText2: {
-    marginTop: 5,
-  },
-
-  details: {
+  loginText: {
+    width: '60%',
+    textAlign: 'center',
     fontSize: 16,
-    fontWeight: '700',
-    marginTop: 10,
-    marginBottom: 15,
+    lineHeight: 25,
+    color: '#4c4c4c',
+    marginBottom: 25,
   },
 
-  detailsContainer: {
-    paddingLeft: 7,
+  loginColorText: {
+    color: '#3777F0',
+  },
+
+  btnContainer: {
     flexDirection: 'row',
-    width: '100%',
-    flexWrap: 'wrap',
-    rowGap: 20,
-  },
-
-  detailsItemContainer: {
-     width: '50%', 
-  },
-
-  detailsItemText1: {
-    fontSize: 14,
-    opacity: 0.8, 
-  },
-
-  detailsItemText2: {
-    fontWeight: '700',
-  },
-
-  btn: {
-    backgroundColor: 'green',
-    alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 20,
     width: '100%',
-    paddingVertical: 10,
-    borderRadius: 10,
+    paddingHorizontal: 20,
+    marginBottom: 20,
   },
 
-  btnText: {
-    fontWeight: '700',
-    color: '#fff',
+  loginBtn: {
+    borderBottomColor: '#000',
+    borderBottomWidth: 2,
+    paddingBottom: 5,
+    marginRight: 25,
   },
+
+  loginBtnText: {
+    color: '#3777F0',
+    fontSize: 16,
+  },
+
+  registerBtnText: {
+    opacity: 0.4,
+    fontSize: 16,
+  },
+
+  inputContainer: {
+    alignItems: 'center',
+    marginTop: 40,
+  },
+
+  emailInput: {
+    backgroundColor: '#F6F6F6',
+    width: '90%',
+    paddingHorizontal: 15,
+    fontSize: 16,
+    borderRadius: 10,
+    marginBottom: 15,
+    borderColor: '#E8E8E8',
+    borderWidth: 1,
+    height: 50,
+  },
+
+  passwordInput: {
+    backgroundColor: '#F6F6F6',
+    width: '90%',
+    paddingHorizontal: 15,
+    fontSize: 16,
+    borderRadius: 10,
+    marginBottom: 15,
+    borderColor: '#E8E8E8',
+    borderWidth: 1,
+    height: 50,
+  },
+
+  forgotPasswordTextContainer: {
+    alignSelf: 'flex-end',
+    paddingRight: 20,
+  },
+
+  forgotPasswordText: {
+    color: '#3777F0',
+    fontSize: 16,
+  },
+
+  Btn: {
+    backgroundColor: '#3777F0',
+    width: '80%',
+    height: 50,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 30,
+  },
+
+  BtnText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+
+  connectText: {
+    marginTop: 20,
+    fontSize: 16,
+    color: '#4c4c4c',
+  },
+
+  imgContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '40%',
+    marginTop: 30,
+  }
 });
+
