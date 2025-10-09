@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, TextInput, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,13 +8,21 @@ export default function FlatListScreen() {
     const [colorCode, setColorCode] = useState('');
     const [colors, setColors] = useState([]);
 
-    const handleAddColor = () => {
-        if (colorName && colorCode) {
-            setColors([...colors, { Name: colorName, Code: colorCode }]);
-            setColorName('');
-            setColorCode('');
-        }
-    };
+  useEffect(() => {
+    AsyncStorage.getItem('colors').then((data) => {
+    setColors(JSON.parse(data));
+    });
+  }, []);
+
+  const handleAddColor = async () => {
+    if (colorName && colorCode) {
+      const newColors = [...colors, { Name: colorName, Code: colorCode }];
+      setColors(newColors);
+      setColorName('');
+      setColorCode('');
+      await AsyncStorage.setItem('colors', JSON.stringify(newColors));
+    }
+  };
 
    const renderItem = ({ item }) => (
     <View style={{ marginBottom: 10, alignItems: 'center' }}>
@@ -79,7 +88,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 30,
+        marginVertical: 30,
     },
     saveTxt: {
         color: '#FFFFFF',
@@ -89,7 +98,7 @@ const styles = StyleSheet.create({
 
     colorBlock: {
         width: '100%',
-            height: 50,
+            height: 80,
             borderRadius: 15,
             borderWidth: 1,
             marginTop: 10,

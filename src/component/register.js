@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,6 +26,7 @@ export default function RegisterScreen({ onPress, setRegisterEmail, setRegisterP
             setModalMessage('Please Check Again!');
             setModalVisible(true);
         }
+        
     };
 
     return (
@@ -44,8 +46,8 @@ export default function RegisterScreen({ onPress, setRegisterEmail, setRegisterP
                 <View style={styles.inputContainer}>
                     <TextInput placeholder="Name" value={Name} style={styles.nameInput} onChangeText={setName} />
                     <TextInput placeholder="Email Address" value={localRegisterEmail} style={styles.registerEmailInput} onChangeText={setLocalRegisterEmail} />
-                    <TextInput placeholder="Password" value={localRegisterPassword} style={styles.registerPasswordInput} onChangeText={setLocalRegisterPassword} />
-                    <TextInput placeholder="Confirm Password" value={confirmPassword} style={styles.confimrPasswordInput} onChangeText={setConfirmPassword} />
+                    <TextInput placeholder="Password" value={localRegisterPassword} style={styles.registerPasswordInput} onChangeText={setLocalRegisterPassword} secureTextEntry/>
+                    <TextInput placeholder="Confirm Password" value={confirmPassword} style={styles.confimrPasswordInput} onChangeText={setConfirmPassword} secureTextEntry/>
                 </View>
                 <TouchableOpacity style={styles.Btn} onPress={registerSuccess}>
                     <Text style={styles.BtnText}>Register</Text>

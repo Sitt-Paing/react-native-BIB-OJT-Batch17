@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput, Image, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import RegisterScreen from './src/component/register';
 import FlatListScreen from './src/component/flatlist';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function App() {
     const [email, setEmail] = useState('');
@@ -16,6 +17,22 @@ export default function App() {
     const emailHandler = (registerEmail) => setEmail(registerEmail);
     const passwordHandler = (registerPassword) => setPassword(registerPassword);
 
+    useEffect(() => {
+    AsyncStorage.getItem('user').then((res) => {
+        const data = JSON.parse(res)
+        setEmail(data.email)
+        setPassword(data.password)
+    });
+    }, []);
+    
+    useEffect(() => {
+        AsyncStorage.getItem('register').then((res) => {
+            const detail = JSON.parse(res);
+            setRegisterEmail(detail.registerEmail)
+            setRegisterPassword(detail.registerPassword)
+        })
+    }, [])
+    
     const handleLogin = () => {
         if (email === registerEmail && password === registerPassword && email.length > 0 && password.length > 0) {
             setCurrentScreen("FlatList");
@@ -23,6 +40,8 @@ export default function App() {
             setModalMessage('Error! Something Went Wrong.');
             setModalVisible(true);
         }
+        AsyncStorage.setItem('user', JSON.stringify({ email, password }));
+        AsyncStorage.setItem('register', JSON.stringify({ registerEmail, registerPassword }));
     };
 
     const renderLoginView = () => (
@@ -54,6 +73,7 @@ export default function App() {
                         value={password}
                         style={styles.passwordInput}
                         onChangeText={passwordHandler}
+                        secureTextEntry
                     />
                     <TouchableOpacity style={styles.forgotPasswordTextContainer} onPress={() => {
                         setModalMessage('Forgot Password');
