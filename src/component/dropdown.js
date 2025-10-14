@@ -3,9 +3,9 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 
 const data = [
-  { label: 'Option 1', value: '1' },
-  { label: 'Option 2', value: '2' },
-  { label: 'Option 3', value: '3' },
+  { label: 'School', value: 'School' },
+  { label: 'Job', value: 'Job' },
+  { label: 'Personal', value: 'Personal' },
 ];
 
 const MyDropdown = ({ value, onChange }) => {
